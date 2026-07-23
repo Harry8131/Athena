@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/quest-available",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/quest-missed",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/cron/weekly-summary",
+      "schedule": "0 20 * * 0"
+    },
+    {
+      "path": "/api/cron/mark-missed",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/mcat-reminder",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

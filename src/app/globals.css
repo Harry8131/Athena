@@ -1,0 +1,329 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "katex/dist/katex.min.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Athena custom colors */
+  --color-athena-navy: var(--athena-navy);
+  --color-athena-navy-light: var(--athena-navy-light);
+  --color-athena-blue: var(--athena-blue);
+  --color-athena-blue-light: var(--athena-blue-light);
+  --color-athena-green: var(--athena-green);
+  --color-athena-green-light: var(--athena-green-light);
+  /* Deprecated: kept as an alias so existing bg-athena-amber/text-athena-amber
+     usages repoint to green instead of shipping amber. Remove once all
+     components are migrated to --color-athena-green directly (see claude-roadmap.md Phase 1). */
+  --color-athena-amber: var(--athena-amber);
+  --color-athena-amber-light: var(--athena-amber-light);
+  --color-athena-success: var(--athena-success);
+  --color-athena-success-light: var(--athena-success-light);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Athena palette — blue + green per client brand direction (claude-roadmap.md Phase 1) */
+  --athena-navy: oklch(0.25 0.05 260);
+  --athena-navy-light: oklch(0.35 0.06 260);
+  --athena-blue: oklch(0.55 0.15 250);
+  --athena-blue-light: oklch(0.70 0.11 250);
+  --athena-green: oklch(0.68 0.09 165);
+  --athena-green-light: oklch(0.80 0.08 165);
+  /* Deprecated alias — repointed to green, do not use for new code */
+  --athena-amber: var(--athena-green);
+  --athena-amber-light: var(--athena-green-light);
+  --athena-success: oklch(0.65 0.17 155);
+  --athena-success-light: oklch(0.80 0.12 155);
+
+  /* Light theme — clean, bright, professional (medical field tone) */
+  --background: oklch(0.98 0.004 250);
+  --foreground: oklch(0.20 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.04 260);
+  --primary: oklch(0.55 0.15 250);
+  --primary-foreground: oklch(0.98 0.005 90);
+  --secondary: oklch(0.96 0.01 165);
+  --secondary-foreground: oklch(0.25 0.05 260);
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.50 0.02 260);
+  --accent: oklch(0.68 0.09 165);
+  --accent-foreground: oklch(0.16 0.03 165);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.01 250);
+  --input: oklch(0.91 0.01 250);
+  --ring: oklch(0.55 0.15 250);
+  --chart-1: oklch(0.55 0.15 250);
+  --chart-2: oklch(0.68 0.09 165);
+  --chart-3: oklch(0.65 0.17 155);
+  --chart-4: oklch(0.60 0.12 240);
+  --chart-5: oklch(0.70 0.15 30);
+  --sidebar: oklch(0.97 0.003 90);
+  --sidebar-foreground: oklch(0.18 0.04 260);
+  --sidebar-primary: oklch(0.25 0.05 260);
+  --sidebar-primary-foreground: oklch(0.98 0.005 90);
+  --sidebar-accent: oklch(0.93 0.005 90);
+  --sidebar-accent-foreground: oklch(0.25 0.05 260);
+  --sidebar-border: oklch(0.91 0.005 90);
+  --sidebar-ring: oklch(0.25 0.05 260);
+
+  /* Tangent lesson accent colors (HSL values for hsl(var(--name)) usage) */
+  --blue: 195 90% 50%;
+  --green: 155 75% 50%;
+  --yellow: 45 95% 58%;
+  --pink: 340 80% 65%;
+  --orange: 25 95% 55%;
+  --correct: 155 70% 50%;
+
+  /* Whiteboard */
+  --wb-canvas:       oklch(0.99 0.015 90);
+  --wb-hover-fill:   oklch(0.96 0.06 80);
+  --wb-hover-stroke: oklch(0.82 0.14 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background-color: var(--background);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Tangent lesson pixel-grid background */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Prose overrides for tutor message bubbles */
+.prose.prose-sm {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose.prose-sm :first-child {
+  margin-top: 0;
+}
+
+.prose.prose-sm :last-child {
+  margin-bottom: 0;
+}
+
+/* Remove hr margins within prose */
+.prose hr {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* KaTeX inline math sizing */
+.prose .katex {
+  font-size: 1em;
+}
+
+/* Streaming cursor */
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: var(--athena-blue);
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 0.8s steps(2) infinite;
+}
+
+@keyframes cursor-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes border-rotate {
+  from { transform: rotate(0deg) scale(2.5); }
+  to { transform: rotate(360deg) scale(2.5); }
+}
+
+/* Landing Page Animations & Variables */
+:root {
+  --l-bg: #050403;
+  --l-ink: #f3ece1;
+  --l-ink-dim: #8a8074;
+  --l-amber: oklch(0.74 0.15 55);
+  --l-amber-deep: oklch(0.55 0.16 45);
+  --l-amber-soft: oklch(0.72 0.14 55 / 0.35);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      inset -20px -30px 60px rgba(0,0,0,0.55),
+      inset 18px 18px 40px rgba(255, 255, 255, 0.3),
+      0 0 50px rgba(255, 255, 255, 0.55),
+      0 0 100px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: translateY(-15px);
+    box-shadow:
+      inset -20px -30px 60px rgba(0,0,0,0.55),
+      inset 18px 18px 44px rgba(255, 255, 255, 0.4),
+      0 0 70px rgba(255, 255, 255, 0.7),
+      0 0 140px rgba(255, 255, 255, 0.4);
+  }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbit-outer-a {
+  from { transform: rotate(0deg)   translateX(160px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(160px) rotate(-360deg); }
+}
+@keyframes orbit-outer-b {
+  from { transform: rotate(180deg)   translateX(160px) rotate(-180deg); }
+  to   { transform: rotate(540deg)   translateX(160px) rotate(-540deg); }
+}
+@keyframes orbit-inner-a {
+  from { transform: rotate(0deg)   translateX(112px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(112px) rotate(-360deg); }
+}
+@keyframes orbit-inner-b {
+  from { transform: rotate(180deg) translateX(112px) rotate(-180deg); }
+  to   { transform: rotate(540deg) translateX(112px) rotate(-540deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+/* Subtle thin scrollbar for fixed-height content boxes (passage text, etc.) */
+.thin-scrollbar {
+  scrollbar-gutter: stable;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.20);
+  border-radius: 99px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes star-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120px) translateX(25px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.animate-star-float-1 {
+  animation: star-float 12s linear infinite;
+}
+.animate-star-float-2 {
+  animation: star-float 18s linear infinite;
+}
+.animate-star-float-3 {
+  animation: star-float 15s linear infinite;
+}
+.animate-star-float-4 {
+  animation: star-float 22s linear infinite;
+}
+
+.animate-star-twinkle-1 {
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+.animate-star-twinkle-2 {
+  animation: star-twinkle 5s ease-in-out infinite;
+}
+
+@keyframes wave-move {
+  0%   { transform: translateX(0) translateZ(0) scaleY(1); }
+  50%  { transform: translateX(-25%) translateZ(0) scaleY(0.85); }
+  100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+}
+
+.animate-wave-slow {
+  animation: wave-move 10s linear infinite;
+}
+.animate-wave-medium {
+  animation: wave-move 7s linear infinite;
+}
+.animate-wave-fast {
+  animation: wave-move 5s linear infinite;
+}
+

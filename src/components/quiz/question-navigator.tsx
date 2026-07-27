@@ -47,8 +47,8 @@ export function QuestionNavigator({
         <DialogHeader>
           <DialogTitle>Question Navigator</DialogTitle>
         </DialogHeader>
-        <div className="nav-scroll-container max-h-[50vh] overflow-y-auto pr-2 -mr-2 pb-1">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(36px,1fr))] gap-2 sm:gap-2.5">
+        <div className="nav-scroll-container max-h-[50vh] overflow-y-auto px-2 -mx-2 pb-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(36px,1fr))] gap-2 sm:gap-2.5 p-1">
             {Array.from({ length: total }, (_, i) => {
               const status = getStatus(i);
               return (

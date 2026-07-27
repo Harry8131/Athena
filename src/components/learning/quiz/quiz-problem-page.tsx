@@ -262,8 +262,17 @@ export function QuizProblemPageContent() {
         }}
       />
 
-      <div className="flex flex-1 overflow-hidden">
-        <div className="flex w-full flex-col md:flex-row md:divide-x">
+      <div className="flex flex-1 overflow-hidden relative">
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={currentProblem.id}
+            custom={direction}
+            initial={{ opacity: 0, x: direction * 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: direction * -20 }}
+            transition={{ duration: 0.2 }}
+            className="flex w-full h-full flex-col md:flex-row md:divide-x absolute inset-0"
+          >
           <QuestionPanel
             problem={currentProblem}
             questionNumber={quiz.currentIndex + 1}
@@ -297,7 +306,8 @@ export function QuizProblemPageContent() {
               </motion.div>
             )}
           </AnswerPanel>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       <BottomBar

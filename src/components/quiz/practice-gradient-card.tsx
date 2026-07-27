@@ -74,7 +74,7 @@ export function PracticeGradientCard({
   return (
     <div className="rounded-[1.5rem] border border-[rgba(226,232,240,0.8)] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden">
       {/* Question header */}
-      <div className="px-8 pt-8 pb-5 border-b border-border/50">
+      <div className="px-4 py-4 sm:px-6 sm:py-5 border-b border-border/50">
         <div className="mb-4 flex items-center gap-3">
           <span
             className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-widest"
@@ -84,13 +84,13 @@ export function PracticeGradientCard({
           </span>
           {problem.difficulty && (
             <span
-              className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-widest"
+              className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
               style={
                 problem.difficulty === "easy"
                   ? { background: "rgba(104,178,152,0.15)", color: "var(--athena-green)" }
-                  : problem.difficulty === "hard"
-                  ? { background: "rgba(239,68,68,0.12)", color: "#dc2626" }
-                  : { background: "rgba(59,130,246,0.12)", color: "var(--athena-blue)" }
+                  : problem.difficulty === "medium"
+                  ? { background: "rgba(245,158,11,0.15)", color: "#d97706" }
+                  : { background: "rgba(239,68,68,0.15)", color: "#dc2626" }
               }
             >
               {problem.difficulty}
@@ -98,12 +98,12 @@ export function PracticeGradientCard({
           )}
         </div>
         <div className="text-sm leading-[1.75] font-medium text-foreground">
-          <MathContent content={problem.questionText} />
+          <MathContent content={problem.questionText} className="prose-p:m-0" />
         </div>
       </div>
 
       {/* Options */}
-      <div className="px-8 py-6 space-y-2.5">
+      <div className="px-4 py-4 sm:px-6 sm:py-5 space-y-2.5">
         {problem.options.map((option, i) => {
           const isThis = selected === i;
           const isRight = i === problem.correctOption;
@@ -146,9 +146,9 @@ export function PracticeGradientCard({
                   String.fromCharCode(65 + i)
                 )}
               </span>
-              <span className="flex-1 font-medium text-foreground/90">
-                <MathContent content={option} inverted={true} />
-              </span>
+              <div className="flex-1 min-w-0 font-medium text-foreground/90">
+                <MathContent content={option} inverted={true} className="prose-p:m-0 prose-p:leading-snug" />
+              </div>
             </button>
           );
         })}

@@ -7,7 +7,7 @@ export function localDate(timezone: string, date: Date = new Date()): string {
 }
 
 export async function getProfileData(userId: string) {
-  const [userRes, questsRes, mcatAttemptsRes] = await Promise.all([
+  const [userRes, questsRes, mcatAttemptsRes, scheduledDaysRes] = await Promise.all([
     (supabase as any)
       .from("users")
       .select("display_name, avatar_url, created_at, target_score, best_streak, total_xp, current_composite, timezone")
@@ -24,6 +24,10 @@ export async function getProfileData(userId: string) {
       .select("id", { count: "exact", head: true })
       .eq("user_id", userId)
       .eq("status", "completed"),
+    (supabase as any)
+      .from("scheduled_days")
+      .select("day_of_week")
+      .eq("user_id", userId),
   ]);
 
   const userRecord = userRes.data;
@@ -67,12 +71,24 @@ export async function getProfileData(userId: string) {
   const sundayInTz = new Date(todayInTz);
   sundayInTz.setDate(todayInTz.getDate() - todayInTz.getDay());
 
+  const DAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const scheduledDayNames = new Set(
+    (scheduledDaysRes?.data ?? []).map((s: { day_of_week: string }) => s.day_of_week)
+  );
+
   const weeklyStreakDays = DAY_ABBREVS.map((abbrev, idx) => {
     const d = new Date(sundayInTz);
     d.setDate(sundayInTz.getDate() + idx);
     const dateStr = new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(d);
     const completed = completedDates.has(dateStr);
-    const isPast = dateStr < today && !completed;
+    
+    // Check if this day of the week is actually in the user's schedule
+    const dayName = DAY_NAMES[idx];
+    const isScheduledDay = scheduledDayNames.has(dayName);
+    
+    // Only mark as missed (red) if it was a scheduled study day AND not completed
+    const isPast = dateStr < today && !completed && isScheduledDay;
+    
     return { day: abbrev, completed, isPast };
   });
 

@@ -141,8 +141,8 @@ export function ProgressHistoryCard({
             ) : calendarDays.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground min-h-[48px]">Loading history...</p>
             ) : (() => {
-              // Only show last 30 days
-              const last30 = calendarDays.slice(-30);
+              // Use all 30 days returned by backend
+              const last30 = calendarDays;
               // Build a proper calendar grid for the date range
               const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
               const dates = last30.map(d => new Date(d.date));

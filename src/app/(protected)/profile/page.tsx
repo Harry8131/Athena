@@ -279,9 +279,9 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* MCAT Score + XP progress card */}
-              <div className="pf-panel p-3.5 space-y-2.5">
-                {composite && (
+              {/* MCAT Score + XP progress card — only shown when a score exists */}
+              {composite && (
+                <div className="pf-panel p-3.5 space-y-2.5">
                   <div>
                     <h3 className="pf-section-heading text-xs font-semibold uppercase tracking-wider mb-1">MCAT Composite</h3>
                     <div className="flex items-baseline gap-2">
@@ -305,8 +305,8 @@ export default function ProfilePage() {
                       />
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
             </div>
 

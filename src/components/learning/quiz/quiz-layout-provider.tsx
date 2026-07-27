@@ -129,7 +129,6 @@ export function QuizLayoutProvider({
           recordEvent({ problemId, eventType: "answer_correct", responseTimeMs, selectedOption: optionIndex });
           setTimeout(() => {
             setFeedbackMap((prev) => { const n = new Map(prev); n.delete(problemId); return n; });
-            quiz.goNext();
           }, 3000);
         }
       } else {

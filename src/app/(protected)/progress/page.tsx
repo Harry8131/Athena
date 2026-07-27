@@ -73,8 +73,8 @@ function SectionScoreBar({ label, score, max = 132, min = 118 }: { label: string
 
 export default function ProgressPage() {
   const { data, isLoading, isError } = useQuery<ProgressData>({
-    queryKey: ["progress"],
-    queryFn: () => fetch("/api/progress").then((r) => { if (!r.ok) throw new Error("Failed"); return r.json(); }),
+    queryKey: ["progress", "90"],
+    queryFn: () => fetch("/api/progress?days=90").then((r) => { if (!r.ok) throw new Error("Failed"); return r.json(); }),
     staleTime: 60_000,
   });
 

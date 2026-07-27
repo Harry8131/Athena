@@ -58,7 +58,7 @@ export function ProfileNameEditor({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex w-full min-w-0 items-center gap-2">
         <input
           autoFocus
           value={value}
@@ -68,20 +68,20 @@ export function ProfileNameEditor({
             if (e.key === "Escape") handleCancel();
           }}
           maxLength={50}
-          className="h-8 border bg-background px-2 text-base font-semibold outline-none focus:border-foreground"
+          className="h-8 w-full min-w-0 max-w-[150px] sm:max-w-[240px] border bg-background px-2 text-base font-semibold outline-none focus:border-foreground"
           disabled={mutation.isPending}
         />
         <button
           onClick={handleSave}
           disabled={mutation.isPending}
-          className="text-[#10B981] hover:opacity-75"
+          className="text-[#10B981] hover:opacity-75 shrink-0"
         >
           <Check className="h-4 w-4" />
         </button>
         <button
           onClick={handleCancel}
           disabled={mutation.isPending}
-          className="text-[#10B981] hover:opacity-75"
+          className="text-[#10B981] hover:opacity-75 shrink-0"
         >
           <X className="h-4 w-4" />
         </button>
@@ -90,11 +90,12 @@ export function ProfileNameEditor({
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <p className="text-lg font-bold text-[#2563EB]">{displayName ?? "MCAT Quest"}</p>
+    <div className="flex w-full min-w-0 items-center gap-2">
+      <p className="truncate text-lg font-bold text-[#2563EB]">{displayName ?? "MCAT Quest"}</p>
       <button
         onClick={() => setEditing(true)}
-        className="text-[#10B981] hover:opacity-75"
+        className="text-[#10B981] hover:opacity-75 shrink-0"
+        type="button"
       >
         <Pencil className="h-3.5 w-3.5" />
       </button>

@@ -136,7 +136,6 @@ export function QuestProvider({ quest, problems, children }: Props) {
               n.delete(problemId);
               return n;
             });
-            setCurrentIndex((i) => Math.min(i + 1, problems.length - 1));
           }, 3000);
         }
       } else {

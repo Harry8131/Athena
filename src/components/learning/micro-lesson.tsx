@@ -1104,7 +1104,7 @@ export function MicroLesson({
 
   return (
     <div
-      className="flex flex-col h-[calc(100vh-4rem)] overflow-y-auto md:overflow-hidden"
+      className="flex flex-col min-h-[calc(100vh-4rem)] md:h-[calc(100vh-4rem)] overflow-y-auto md:overflow-hidden"
       style={{ background: "linear-gradient(135deg, #ffffff 0%, #f4f9f7 40%, #eef6f4 100%)" }}
     >
       <style dangerouslySetInnerHTML={{ __html: `
@@ -1147,7 +1147,7 @@ export function MicroLesson({
         .ml-check-btn:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(37,99,235,0.35) !important; }
         .ml-check-btn:disabled { opacity: 0.45 !important; cursor: not-allowed !important; }
         @media (max-width: 767px) {
-          .ml-left-panel { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+          .ml-left-panel { border-right: none !important; border-top: 1px solid var(--border) !important; border-bottom: none !important; }
         }
       `}} />
       {/* Header */}
@@ -1205,9 +1205,9 @@ export function MicroLesson({
         </div>
       ) : (
         /* Left panel + canvas */
-        <div className="flex flex-col md:flex-row flex-1 min-h-0">
+        <div className="flex flex-col-reverse md:flex-row flex-1 min-h-0">
           {/* Left panel — tutor */}
-          <div className="ml-left-panel w-full h-[42vh] md:h-auto md:w-[20%] md:min-w-[240px] md:max-w-[320px] flex flex-col overflow-hidden border-r border-border bg-card">
+          <div className="ml-left-panel w-full md:h-auto md:w-[320px] md:min-w-[280px] shrink-0 md:max-w-[350px] flex flex-col md:overflow-hidden border-t md:border-t-0 md:border-r border-border bg-card">
             {/* Character — top of panel */}
             <div className="shrink-0 flex flex-col items-center gap-0.5 px-4 pt-4 pb-2">
               <img
@@ -1248,7 +1248,7 @@ export function MicroLesson({
 
             {/* Scrollable content area — narration/check-in/chat messages */}
             <div
-              className="flex-1 min-h-0 overflow-y-auto scroll-smooth px-4 pb-3"
+              className="flex-1 min-h-0 md:overflow-y-auto scroll-smooth px-4 pb-3"
               ref={isChatting ? chatScrollRef : contentScrollRef}
             >
               <AnimatePresence mode="wait">
@@ -1568,7 +1568,7 @@ export function MicroLesson({
           </div>
 
           {/* Right panel — canvas */}
-          <div className={`relative flex-1 min-h-[280px] md:min-h-0 ${interactionVisualStep && (interactionVisualStep.action.type === "coordinate_plane" || interactionVisualStep.action.type === "geometry") ? "flex items-center justify-center p-4" : ""}`}>
+          <div className={`relative flex-1 min-h-[45vh] md:min-h-0 ${interactionVisualStep && (interactionVisualStep.action.type === "coordinate_plane" || interactionVisualStep.action.type === "geometry") ? "flex items-center justify-center p-4" : ""}`}>
            <AnimatePresence mode="wait">
             {isGenerating ? (
               <motion.div

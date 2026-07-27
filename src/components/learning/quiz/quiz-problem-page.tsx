@@ -215,6 +215,11 @@ export function QuizProblemPageContent() {
           background: rgba(37,99,235,0.20);
           border-radius: 99px;
         }
+        .learning-quiz-page .flex-1.overflow-hidden > div.flex > div:first-child::-webkit-scrollbar-track,
+        .learning-quiz-page .flex-1.overflow-hidden > div.flex > div:last-child::-webkit-scrollbar-track {
+          margin-top: 2rem;
+          margin-bottom: 2rem;
+        }
 
         /* ── Mobile ── */
         @media (max-width: 768px) {
@@ -231,7 +236,8 @@ export function QuizProblemPageContent() {
           .learning-quiz-page .flex-1.overflow-hidden > div.flex > div:last-child {
             max-height: none !important;
             height: auto !important;
-            padding: 1.5rem !important;
+            padding: 1rem !important;
+            border-radius: 1rem !important;
           }
         }
       `}} />
@@ -304,7 +310,7 @@ export function QuizProblemPageContent() {
         onGoTo={quiz.goTo}
         onSubmit={quiz.submit}
         getStatus={quiz.getQuestionStatus}
-        sequential={true}
+        sequential={false}
         nextDisabled={!canAdvance}
       />
 

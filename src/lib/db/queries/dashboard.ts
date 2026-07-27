@@ -31,6 +31,7 @@ export async function getDashboardData(userId: string, timezone?: string | null)
     topicsRes,
     subtopicsRes,
     todayScheduleRes,
+    allScheduledDaysRes,
     friendRowsRes,
     pendingRequestsRes,
     userSessionsRes,
@@ -89,6 +90,12 @@ export async function getDashboardData(userId: string, timezone?: string | null)
       .eq("is_active", true)
       .limit(1)
       .maybeSingle(),
+    // Fetch all active scheduled days for this user (to fix weekly streak coloring)
+    supabase
+      .from("schedules")
+      .select("day_of_week")
+      .eq("user_id", userId)
+      .eq("is_active", true),
     supabase
       .from("friendships")
       .select("friend_user_id, users!friend_user_id(display_name, avatar_url)")
@@ -207,12 +214,20 @@ export async function getDashboardData(userId: string, timezone?: string | null)
       .map((q) => q.quest_date)
   );
 
+  // Build a set of scheduled day names (e.g. "sunday", "monday") for this user
+  const scheduledDayNames = new Set(
+    (allScheduledDaysRes.data ?? []).map((s: { day_of_week: string }) => s.day_of_week)
+  );
+
   const weeklyStreakDays = DAY_ABBREVS.map((abbrev, idx) => {
     const d = new Date(startOfWeekUTC);
     d.setUTCDate(startOfWeekUTC.getUTCDate() + idx);
     const dateStr = d.toISOString().split("T")[0];
     const completed = completedDates.has(dateStr);
-    const isPast = dateStr < today && !completed;
+    const dayName = DAY_NAMES[idx];
+    const isScheduledDay = scheduledDayNames.has(dayName);
+    // Only mark as missed (red) if it was a scheduled study day AND not completed
+    const isPast = dateStr < today && !completed && isScheduledDay;
     return { day: abbrev, completed, isPast };
   });
 

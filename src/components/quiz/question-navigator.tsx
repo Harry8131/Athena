@@ -18,10 +18,10 @@ type QuestionNavigatorProps = {
   onNavigate: (index: number) => void;
 };
 
-const statusColors: Record<QuestionStatus, string> = {
-  unanswered: "bg-muted text-muted-foreground",
-  answered: "bg-primary text-primary-foreground",
-  marked: "bg-athena-blue text-white",
+const statusStyles: Record<QuestionStatus, React.CSSProperties> = {
+  unanswered: { background: "var(--muted)", color: "var(--muted-foreground)" },
+  answered: { background: "linear-gradient(90deg, #10B981, #059669)", color: "#ffffff" },
+  marked: { background: "linear-gradient(90deg, var(--athena-blue), var(--athena-blue-light, #2563EB))", color: "#ffffff" },
 };
 
 export function QuestionNavigator({
@@ -35,38 +35,49 @@ export function QuestionNavigator({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .nav-scroll-container::-webkit-scrollbar {
+            width: 4px;
+          }
+          .nav-scroll-container::-webkit-scrollbar-thumb {
+            background: rgba(37,99,235,0.25);
+            border-radius: 99px;
+          }
+        `}} />
         <DialogHeader>
           <DialogTitle>Question Navigator</DialogTitle>
         </DialogHeader>
-        <div className="grid grid-cols-6 gap-2">
-          {Array.from({ length: total }, (_, i) => {
-            const status = getStatus(i);
-            return (
-              <button
-                key={i}
-                onClick={() => onNavigate(i)}
-                className={cn(
-                  "flex h-10 w-full items-center justify-center rounded-md text-sm font-medium transition-colors",
-                  statusColors[status],
-                  i === currentIndex && "ring-2 ring-ring ring-offset-1 ring-offset-background"
-                )}
-              >
-                {i + 1}
-              </button>
-            );
-          })}
+        <div className="nav-scroll-container max-h-[50vh] overflow-y-auto pr-2 -mr-2 pb-1">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(36px,1fr))] gap-2 sm:gap-2.5">
+            {Array.from({ length: total }, (_, i) => {
+              const status = getStatus(i);
+              return (
+                <button
+                  key={i}
+                  onClick={() => onNavigate(i)}
+                  className={cn(
+                    "flex aspect-square w-full items-center justify-center rounded-lg text-xs sm:text-sm font-semibold shadow-sm transition-all hover:opacity-85",
+                    i === currentIndex && "ring-2 ring-ring ring-offset-1 ring-offset-background"
+                  )}
+                  style={statusStyles[status]}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
         </div>
         <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">
-            <div className="h-3 w-3 rounded bg-muted" />
+            <div className="h-3 w-3 rounded" style={statusStyles.unanswered} />
             Unanswered
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="h-3 w-3 rounded bg-primary" />
+            <div className="h-3 w-3 rounded" style={statusStyles.answered} />
             Answered
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="h-3 w-3 rounded bg-athena-blue" />
+            <div className="h-3 w-3 rounded" style={statusStyles.marked} />
             Marked
           </div>
         </div>

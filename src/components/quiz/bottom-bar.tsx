@@ -140,16 +140,14 @@ export function BottomBar({
         </div>
       </div>
 
-      {!sequential && (
-        <QuestionNavigator
-          open={navOpen}
-          onOpenChange={setNavOpen}
-          total={total}
-          currentIndex={currentIndex}
-          getStatus={getStatus}
-          onNavigate={handleNavJump}
-        />
-      )}
+      <QuestionNavigator
+        open={navOpen}
+        onOpenChange={setNavOpen}
+        total={total}
+        currentIndex={currentIndex}
+        getStatus={getStatus}
+        onNavigate={handleNavJump}
+      />
 
       {!onFinish && confirmSubmit && (
         <div
@@ -179,13 +177,22 @@ export function BottomBar({
                     </li>
                   )}
                 </ul>
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setConfirmSubmit(false)}
+                    className="rounded-xl border border-border bg-muted px-4 py-2 text-sm font-semibold text-foreground transition-all hover:scale-105"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={() => {
+                      setConfirmSubmit(false);
+                      setNavOpen(true);
+                    }}
                     className="rounded-xl px-4 py-2 text-sm font-semibold transition-all hover:scale-105"
                     style={{ background: "linear-gradient(90deg, #5B9BF8, #2563EB)", color: "#ffffff" }}
                   >
-                    Go Back & Complete
+                    Open Review Grid
                   </button>
                 </div>
               </>

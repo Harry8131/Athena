@@ -40,8 +40,8 @@ export function AnswerPanel({
   children,
 }: AnswerPanelProps) {
   return (
-    <div className="flex-1 overflow-y-auto p-6">
-      <div className="mb-6 flex items-center justify-start">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div className="mb-4 sm:mb-6 flex items-center justify-start">
         {showMark && (
           <button
             onClick={onToggleMark}
@@ -67,12 +67,12 @@ export function AnswerPanel({
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: direction * -20 }}
           transition={{ duration: 0.2 }}
-          className="space-y-3"
+          className="space-y-2.5 sm:space-y-3"
         >
           {problem.options.map((option, i) => {
             const letter = String.fromCharCode(65 + i);
             const isSelected = selectedOption === i;
-            const isCorrectFeedback = !!feedbackState && i === feedbackState.correctOption;
+            const isCorrectFeedback = feedbackState?.type === "correct" && i === feedbackState.correctOption;
             const isWrongFeedback = feedbackState?.type === "wrong" && isSelected;
             const isDimmed = feedbackState && !isCorrectFeedback && !isWrongFeedback;
 
@@ -142,7 +142,7 @@ export function AnswerPanel({
                   whileHover={!disabled && !feedbackState ? { scale: 1.01 } : undefined}
                   onClick={() => !disabled && onSelect(i)}
                   disabled={disabled}
-                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm transition-all"
+                  className="flex w-full items-center gap-2.5 sm:gap-3 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-left text-sm transition-all"
                   style={btnStyle}
                 >
                   <span

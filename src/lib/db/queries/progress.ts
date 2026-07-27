@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase/client";
 import { localDate } from "./profile";
 
-export async function getProgressData(userId: string, timezone?: string | null) {
+export async function getProgressData(userId: string, timezone?: string | null, daysCount: number = 30) {
   const tz = timezone ?? "UTC";
   // User's own local calendar date (matches profile.ts) — not the server's
   // UTC date, so "today" agrees with /dashboard and /profile instead of
@@ -56,10 +56,10 @@ export async function getProgressData(userId: string, timezone?: string | null) 
     ps: s.ps_score,
   }));
 
-  // Quest calendar heatmap (last 90 days)
-  const ninetyDaysAgo = new Date();
-  ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-  const cutoff = ninetyDaysAgo.toISOString().split("T")[0];
+  // Quest calendar heatmap
+  const pastDate = new Date();
+  pastDate.setDate(pastDate.getDate() - daysCount);
+  const cutoff = pastDate.toISOString().split("T")[0];
 
   const completedDates = new Set(
     quests.filter((q: any) => q.status === "completed").map((q: any) => q.quest_date)
@@ -73,9 +73,9 @@ export async function getProgressData(userId: string, timezone?: string | null) 
       .map((s: any) => s.scheduled_date)
   );
 
-  // Generate last 90 days calendar
+  // Generate calendar
   const calendarDays: { date: string; status: "completed" | "missed" | "none" | "future" }[] = [];
-  for (let i = 89; i >= 0; i--) {
+  for (let i = daysCount - 1; i >= 0; i--) {
     const dateStr = localDate(tz, new Date(Date.now() - i * 86400000));
     if (dateStr > today) {
       calendarDays.push({ date: dateStr, status: "future" });

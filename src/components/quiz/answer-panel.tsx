@@ -59,7 +59,16 @@ export function AnswerPanel({
         )}
       </div>
 
-      <div className="space-y-2.5 sm:space-y-3">
+      <AnimatePresence mode="wait" custom={direction}>
+        <motion.div
+          key={problem.id}
+          custom={direction}
+          initial={{ opacity: 0, x: direction * 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: direction * -20 }}
+          transition={{ duration: 0.2 }}
+          className="space-y-2.5 sm:space-y-3"
+        >
           {problem.options.map((option, i) => {
             const letter = String.fromCharCode(65 + i);
             const isSelected = selectedOption === i;
@@ -149,7 +158,9 @@ export function AnswerPanel({
               );
             }
           })}
-      </div>
+        </motion.div>
+      </AnimatePresence>
+
       {children}
     </div>
   );

@@ -271,7 +271,7 @@ export function QuizProblemPageContent() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: direction * -20 }}
             transition={{ duration: 0.2 }}
-            className="flex w-full h-full flex-col md:flex-row md:divide-x absolute inset-0"
+            className="flex w-full h-full flex-col md:flex-row md:divide-x"
           >
           <QuestionPanel
             problem={currentProblem}

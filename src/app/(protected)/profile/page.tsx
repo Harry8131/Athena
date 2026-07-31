@@ -250,7 +250,7 @@ export default function ProfilePage() {
                   <p className="pf-join-date text-sm mt-1">Studying since {formatDate(user.createdAt)}</p>
                   {percentile && (
                     <p className="pf-tier-line text-sm mt-0.5">
-                      {percentile}th percentile · {composite} / 528
+                      {getOrdinal(percentile)} percentile · {composite} / 528
                     </p>
                   )}
                 </div>

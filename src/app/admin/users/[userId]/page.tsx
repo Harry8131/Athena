@@ -7,6 +7,13 @@ import { compositeToPercentile } from "@/lib/ranks";
 import { useState } from "react";
 import { toast } from "sonner";
 
+function getOrdinal(n: number): string {
+  if (n === 1) return "1st";
+  if (n === 2) return "2nd";
+  if (n === 3) return "3rd";
+  return `${n}th`;
+}
+
 export default function AdminUserDetail() {
   const { userId } = useParams<{ userId: string }>();
   const router = useRouter();
@@ -114,7 +121,7 @@ export default function AdminUserDetail() {
             <p className="text-white/30 text-xs">Composite</p>
           </div>
           <div>
-            <p className="text-2xl font-bold text-[#68b298] drop-shadow-[0_0_6px_rgba(104,178,152,0.15)]">{percentile ? `${percentile}th` : "—"}</p>
+            <p className="text-2xl font-bold text-[#68b298] drop-shadow-[0_0_6px_rgba(104,178,152,0.15)]">{percentile ? getOrdinal(percentile) : "—"}</p>
             <p className="text-white/30 text-xs">Percentile</p>
           </div>
           <div>

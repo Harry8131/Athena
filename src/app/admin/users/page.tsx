@@ -11,6 +11,13 @@ function sortIcon(field: string, current: string, order: string) {
   return order === "asc" ? <ChevronUp size={12} /> : <ChevronDown size={12} />;
 }
 
+function getOrdinal(n: number): string {
+  if (n === 1) return "1st";
+  if (n === 2) return "2nd";
+  if (n === 3) return "3rd";
+  return `${n}th`;
+}
+
 export default function AdminUsers() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("created_at");
@@ -123,7 +130,7 @@ export default function AdminUsers() {
                     <tr key={u.id} className="border-b border-[#E5E7EB] hover:bg-[#2563EB]/5 transition-colors">
                       <td className="px-4 py-3 text-foreground text-sm font-medium">{u.displayName ?? "—"}</td>
                       <td className="px-4 py-3 text-muted-foreground text-sm">{u.email}</td>
-                      <td className="px-4 py-3 text-foreground text-sm">{u.percentile ? `${u.percentile}th` : "—"}</td>
+                      <td className="px-4 py-3 text-foreground text-sm">{u.percentile ? getOrdinal(u.percentile) : "—"}</td>
                       <td className="px-4 py-3 text-foreground text-sm">{u.composite ?? "—"}</td>
                       <td className="px-4 py-3 text-[#10B981] text-sm font-medium">{(u.questionsAnswered ?? 0).toLocaleString()}</td>
                       <td className="px-4 py-3 text-foreground text-sm">{u.bestStreak ?? 0} days</td>

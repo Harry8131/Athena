@@ -13,6 +13,13 @@ import { ScheduleEditor } from "@/components/profile/schedule-editor";
 
 type StreakDay = { day: string; completed: boolean; isPast: boolean };
 
+function getOrdinal(n: number): string {
+  if (n === 1) return "1st";
+  if (n === 2) return "2nd";
+  if (n === 3) return "3rd";
+  return `${n}th`;
+}
+
 type ProfileData = {
   user: {
     displayName: string | null;
@@ -322,7 +329,7 @@ export default function ProfilePage() {
               {percentile && (
                 <div className="pf-panel p-3">
                   <h3 className="pf-panel-heading text-xs font-semibold uppercase tracking-wider">Percentile</h3>
-                  <p className="pf-q-count mt-1 text-3xl font-bold">{percentile}th</p>
+                  <p className="pf-q-count mt-1 text-3xl font-bold">{getOrdinal(percentile)}</p>
                   <p className="pf-q-sub text-xs mt-0.5">based on your MCAT composite score</p>
                 </div>
               )}

@@ -1,7 +1,6 @@
 import { cache } from "react";
 import { supabase } from "@/lib/supabase/client";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapUser(row: any) {
   return {
     id: row.id,
@@ -28,6 +27,11 @@ function mapUser(row: any) {
     timezone: row.timezone,
     createdAt: new Date(row.created_at),
     updatedAt: new Date(row.updated_at),
+    // ── Subscription ──────────────────────────────────────────────────────
+    trialStartedAt:       row.trial_started_at       ?? null,
+    subscriptionStatus:   row.subscription_status    ?? "trial",
+    stripeCustomerId:     row.stripe_customer_id     ?? null,
+    stripeSubscriptionId: row.stripe_subscription_id ?? null,
   };
 }
 
@@ -48,6 +52,16 @@ export async function createUser(data: {
   displayName?: string;
   avatarUrl?: string;
 }) {
+  const { data: existing } = await supabase
+    .from("users")
+    .select("id, trial_started_at, subscription_status")
+    .eq("clerk_id", data.clerkId)
+    .maybeSingle();
+
+  const now = new Date().toISOString();
+  const trialStartedAt = existing?.trial_started_at ?? now;
+  const subscriptionStatus = existing?.subscription_status ?? "trial";
+
   const { data: row } = await supabase
     .from("users")
     .upsert(
@@ -56,7 +70,9 @@ export async function createUser(data: {
         email: data.email,
         display_name: data.displayName ?? null,
         avatar_url: data.avatarUrl ?? null,
-        updated_at: new Date().toISOString(),
+        updated_at: now,
+        trial_started_at: trialStartedAt,
+        subscription_status: subscriptionStatus,
       },
       { onConflict: "clerk_id" }
     )
@@ -66,8 +82,34 @@ export async function createUser(data: {
   return row ? mapUser(row) : null;
 }
 
+/** Called by the Stripe webhook to update subscription state. */
+export async function updateSubscription(
+  userId: string,
+  data: {
+    subscriptionStatus?: string;
+    stripeCustomerId?: string;
+    stripeSubscriptionId?: string | null;
+  }
+) {
+  const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  if (data.subscriptionStatus   !== undefined) update.subscription_status    = data.subscriptionStatus;
+  if (data.stripeCustomerId     !== undefined) update.stripe_customer_id     = data.stripeCustomerId;
+  if (data.stripeSubscriptionId !== undefined) update.stripe_subscription_id = data.stripeSubscriptionId;
+  await supabase.from("users").update(update).eq("id", userId);
+}
+
+/** Sets trial_started_at on first account creation (only if not already set). */
+export async function setTrialStart(userId: string) {
+  await supabase
+    .from("users")
+    .update({ trial_started_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .eq("id", userId)
+    .is("trial_started_at", null);
+}
+
 export async function setResetRequiredForUsers(userIds: string[]) {
   if (userIds.length === 0) return;
+
   await supabase
     .from("users")
     .update({ reset_required: true, updated_at: new Date().toISOString() })

@@ -10,6 +10,7 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { ProfileNameEditor } from "@/components/profile/profile-name-editor";
 import { ProfileStreak } from "@/components/profile/profile-streak";
 import { ScheduleEditor } from "@/components/profile/schedule-editor";
+import { ProfileSubscription } from "@/components/profile/profile-subscription";
 
 type StreakDay = { day: string; completed: boolean; isPast: boolean };
 
@@ -319,6 +320,13 @@ export default function ProfilePage() {
 
             {/* ── RIGHT COLUMN ── */}
             <div className="space-y-2 lg:pt-0">
+
+              {/* Subscription & Billing Card */}
+              <ProfileSubscription
+                subscriptionStatus={userData?.user?.subscriptionStatus}
+                trialStartedAt={userData?.user?.trialStartedAt}
+                stripeCustomerId={userData?.user?.stripeCustomerId}
+              />
 
               {/* Schedule Editor — CSS forces dark glass */}
               <div className="pf-schedule-wrap">

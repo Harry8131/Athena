@@ -16,6 +16,9 @@ type UserData = {
     mcatExpiredPromptDismissedAt: string | null;
     onboardingCompleted: boolean;
     timezone: string | null;
+    subscriptionStatus?: string | null;
+    trialStartedAt?: string | null;
+    stripeCustomerId?: string | null;
   };
   onboarding: {
     currentStep: "plan" | "quiz" | "schedule" | "completed";

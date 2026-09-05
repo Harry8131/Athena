@@ -1346,6 +1346,10 @@ export type Database = {
           timezone: string
           total_xp: number
           updated_at: string
+          trial_started_at?: string | null
+          subscription_status?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
         }
         Insert: {
           avatar_url?: string | null
@@ -1376,6 +1380,10 @@ export type Database = {
           timezone?: string
           total_xp?: number
           updated_at?: string
+          trial_started_at?: string | null
+          subscription_status?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
         }
         Update: {
           avatar_url?: string | null
@@ -1406,6 +1414,10 @@ export type Database = {
           timezone?: string
           total_xp?: number
           updated_at?: string
+          trial_started_at?: string | null
+          subscription_status?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
         }
         Relationships: []
       }

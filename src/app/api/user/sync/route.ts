@@ -1,5 +1,5 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
-import { createUser, getUserByClerkId } from "@/lib/db/queries/users";
+import { createUser, getUserByClerkId, setTrialStart } from "@/lib/db/queries/users";
 import { sendEmail } from "@/lib/email/send";
 import { welcomeEmailHtml } from "@/lib/email/templates";
 import { NextResponse } from "next/server";
@@ -27,6 +27,9 @@ export async function POST() {
     displayName,
     avatarUrl: clerkUser.imageUrl || undefined,
   });
+
+  // Start 7-day free trial on first sign-up (no-op if already set)
+  if (user) await setTrialStart(user.id);
 
   if (!existingUser && email) {
     const { subject, html } = welcomeEmailHtml({

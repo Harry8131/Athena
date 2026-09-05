@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Zap, Shield, Brain, Clock, ChevronRight, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
 
 const FEATURES = [
   "Unlimited AI-powered micro-lessons",
@@ -25,15 +26,23 @@ export default function PaywallPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan }),
       });
+
+      if (res.status === 401) {
+        toast.error("Please sign in or create an account first.");
+        router.push("/sign-in?redirect_url=/paywall");
+        setLoading(null);
+        return;
+      }
+
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
       } else {
-        alert("Something went wrong. Please try again.");
+        toast.error(data.error || "Unable to start checkout. Please try again.");
         setLoading(null);
       }
     } catch {
-      alert("Something went wrong. Please try again.");
+      toast.error("Connection error. Please try again.");
       setLoading(null);
     }
   }
